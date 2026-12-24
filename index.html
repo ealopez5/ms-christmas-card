@@ -13,13 +13,19 @@ html,body{margin:0;height:100%}
 body{background:#7a1c22;font-family:'Quicksand',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .phone{position:relative;width:min(100vw,480px);height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background-color:#c8323a;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px);background-size:34px 34px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;padding:60px 12px 14px}
 .deco{position:absolute;inset:0;pointer-events:none}
-.lights{position:absolute;top:0;left:0;width:100%;height:auto}
+.lights{position:absolute;top:0;left:0;width:100%;height:auto;overflow:visible}
+@keyframes bulbHue{0%{fill:#ff5a52}20%{fill:#f2b632}40%{fill:#7be08f}60%{fill:#4aa8ff}80%{fill:#ff9dbd}100%{fill:#ff5a52}}
+@keyframes bulbGlow{0%,100%{opacity:1;filter:drop-shadow(0 0 7px rgba(255,244,200,.95))}50%{opacity:.6;filter:drop-shadow(0 0 2px rgba(255,244,200,.4))}}
+.lights ellipse{filter:drop-shadow(0 0 6px rgba(255,244,200,.85));animation:bulbHue 6s linear infinite,bulbGlow 1.4s ease-in-out infinite}
+.lights ellipse:nth-child(2n){animation-delay:-1.2s,-.5s}.lights ellipse:nth-child(3n){animation-delay:-2.6s,-.9s}.lights ellipse:nth-child(5n){animation-delay:-4.1s,-.2s}.lights ellipse:nth-child(7n){animation-delay:-3.3s,-1.1s}
+@media (prefers-reduced-motion: reduce){.lights ellipse{animation:none}}
 .d{position:absolute}
 .blk{position:relative;z-index:2}
 .kicker{font:700 13px 'Quicksand',sans-serif;letter-spacing:3.5px;margin-right:-3.5px;text-transform:uppercase}
 .es{font:500 15px/1.4 'Quicksand',sans-serif;margin:8px 0 0}
 h1{margin:0;font:700 clamp(42px,13vw,52px)/1.05 'Mountains of Christmas',cursive;letter-spacing:1px}
-.sticker{position:relative;z-index:2;flex:0 1 auto;min-height:0;transform:rotate(-4deg);background:#fff;padding:8px;border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.sticker{position:relative;z-index:2;flex:0 1 auto;min-height:0;transform:perspective(700px) rotate(-4deg) rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -7deg));background:#fff;padding:8px;border-radius:18px;box-shadow:calc(var(--tx, 0) * -10px) 14px 26px rgba(0,0,0,0.35), 0 0 26px rgba(255,214,120,0.45)}
+.shine{position:absolute;inset:8px;border-radius:11px;pointer-events:none;background-image:linear-gradient(115deg, rgba(255,255,255,0) 36%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 64%);background-size:250% 100%;background-repeat:no-repeat;background-position:var(--sx, -10%) 0;}
 .sticker img{display:block;width:min(calc(min(100vw,480px) - 66px),calc((100vh - 368px)*.833));width:min(calc(min(100vw,480px) - 66px),calc((100dvh - 368px)*.833));min-width:170px;aspect-ratio:5/6;object-fit:cover;object-position:50% 30%;border-radius:11px}
 .badge{position:absolute;right:-14px;bottom:-22px;width:112px;height:112px;border-radius:50%;background:#f2b632;border:5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);transform:rotate(9deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3d2c05;line-height:1.1}
 .badge b{font:700 28px 'Quicksand',sans-serif}
@@ -63,7 +69,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <div class="d" style="top: 77%; right: 44px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="sticker"><img src="familia.jpg" alt="La familia frente a un castillo: mamá, papá e Isabella en medio, con diademas y gorro de parque"><span class="badge"><b>$1,000</b><span>tarjeta de regalo</span></span></div>
+  <div class="sticker"><img src="familia.jpg" alt="La familia frente a un castillo: mamá, papá e Isabella en medio, con diademas y gorro de parque"><span class="shine" aria-hidden="true"></span><span class="badge"><b>$1,000</b><span>tarjeta de regalo</span></span></div>
   <div class="info">
   <div class="blk">
     <div class="kicker">¡Sorpresa, familia!</div>
@@ -144,7 +150,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     var mask = document.createElement('canvas'); mask.width = MW; mask.height = MH;
     var mctx = mask.getContext('2d', { willReadFrequently: true });
     var st = { revealed: false, dissolve: 0, dStart: 0, touch: [0.5, 0.5], touchAt: -1e9, last: null, moves: 0,
-               maskDirty: true, paperDirty: true, raf: 0, fxRaf: 0, fxOn: false, fxStart: 0, dead: false, tilt: [0, 0] };
+               maskDirty: true, paperDirty: true, raf: 0, fxRaf: 0, fxOn: false, fxStart: 0, dead: false, tilt: [0, 0], boost: 0 };
     var HP = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
     var VS = 'attribute vec2 a; varying vec2 v_uv; void main(){ v_uv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }';
     var FS_COVER = HP + [
@@ -188,12 +194,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       '  gl_FragColor = vec4(min(col, vec3(1.0)) * a, a);',
       '}'].join('\n');
     var FS_FIRE = HP + [
-      'uniform float u_time; uniform vec2 u_res; varying vec2 v_uv;',
+      'uniform float u_time; uniform float u_count; uniform vec2 u_res; varying vec2 v_uv;',
       'float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }',
       'void main(){',
       '  float asp = u_res.x / u_res.y; vec2 p = vec2(v_uv.x * asp, v_uv.y); vec3 col = vec3(0.0);',
-      '  for (int i = 0; i < 5; i++) {',
-      '    float fi = float(i); float period = 2.3 + fi * 0.41; float t = u_time / period + fi * 0.37;',
+      '  for (int i = 0; i < 10; i++) {',
+      '    float fi = float(i); float on = step(fi + 0.5, u_count); float period = 2.3 + mod(fi, 5.0) * 0.41 - step(4.5, fi) * 0.7; float t = u_time / period + fi * 0.37;',
       '    float id = floor(t) + fi * 17.0; float life = fract(t);',
       '    vec2 c = vec2((0.14 + 0.72 * h1(id * 7.1)) * asp, 0.3 + 0.62 * h1(id * 3.3 + 1.7));',
       '    vec3 tint = 0.6 + 0.4 * cos(6.2831 * (h1(id * 1.3) + vec3(0.0, 0.33, 0.67)));',
@@ -204,9 +210,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       '      float spd = 0.13 + 0.11 * h1(id * 1.7 + fj * 3.1);',
       '      vec2 q = c + vec2(cos(ang), sin(ang)) * spd * e; q.y -= 0.09 * life * life;',
       '      float dd = length(p - q); float tw = 0.65 + 0.35 * sin(u_time * 18.0 + fj * 7.0);',
-      '      col += tint * fade * tw * smoothstep(0.0, 0.07, life) * 0.00016 / (dd * dd + 0.00004);',
+      '      col += on * tint * fade * tw * smoothstep(0.0, 0.07, life) * 0.00016 / (dd * dd + 0.00004);',
       '    }',
-      '    col += tint * (1.0 - smoothstep(0.0, 0.1, life)) * 0.00022 / (dot(p - c, p - c) + 0.0009);',
+      '    col += on * tint * (1.0 - smoothstep(0.0, 0.1, life)) * 0.00022 / (dot(p - c, p - c) + 0.0009);',
       '  }',
       '  col = min(col, vec3(1.0)); float a = max(col.r, max(col.g, col.b));',
       '  gl_FragColor = vec4(col, a);',
@@ -286,7 +292,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     fx.width = FW; fx.height = FH;
     var F = setup(fx, FS_FIRE), FU = null;
     if (F && F.broken) F = null;
-    if (F) FU = { time: F.u('u_time'), res: F.u('u_res') };
+    if (F) FU = { time: F.u('u_time'), res: F.u('u_res'), count: F.u('u_count') };
 
     function clearMask() { mctx.clearRect(0, 0, MW, MH); st.maskDirty = true; }
     function drawPaper() {
@@ -325,6 +331,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       st.fxRaf = 0; if (!st.fxOn || st.dead || !F) return;
       var gl = F.gl; gl.viewport(0, 0, FW, FH);
       gl.uniform1f(FU.time, o.reduce() ? 1.15 : 0.35 + (now - st.fxStart) / 1000); gl.uniform2f(FU.res, FW, FH);
+      st.boost = Math.max(0, st.boost - 0.012); gl.uniform1f(FU.count, 5 + st.boost);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (!o.reduce()) st.fxRaf = requestAnimationFrame(fxFrame);
     }
@@ -357,7 +364,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
         st.revealed = true; st.last = null; st.dStart = performance.now(); kick(); startFx();
         if (o.onReveal) o.onReveal();
       },
-      reset: function () { stopFx(); clearMask(); st.revealed = false; st.dissolve = 0; st.moves = 0; st.last = null; kick(); },
+      boost: function () { st.boost = Math.min(5, st.boost + 2); if (st.revealed && !st.fxOn) startFx(); },
+      reset: function () { st.boost = 0; stopFx(); clearMask(); st.revealed = false; st.dissolve = 0; st.moves = 0; st.last = null; kick(); },
       repaint: function () { if (st.moves === 0 && !st.revealed) { drawPaper(); kick(); } },
       refresh: function () { kick(); if (st.fxOn && !st.fxRaf) st.fxRaf = requestAnimationFrame(fxFrame); },
       scratched: function () { return st.moves > 0 || st.revealed; },
@@ -369,7 +377,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     return api;
   }
 
-  function onReveal() { revealed = true; cv.classList.add('done'); party(); }
+  var cur = [0, 0], praf = 0;
+  function photoLoop(now) {
+    praf = 0; if (!revealed || reduce.matches) return;
+    var t = now / 1000, tx = tiltT[0] + 0.18 * Math.sin(t * 0.7), ty = tiltT[1] + 0.12 * Math.sin(t * 0.9 + 1);
+    cur[0] += (tx - cur[0]) * 0.06; cur[1] += (ty - cur[1]) * 0.06;
+    phone.style.setProperty('--tx', cur[0].toFixed(3)); phone.style.setProperty('--ty', cur[1].toFixed(3));
+    phone.style.setProperty('--sx', (50 + cur[0] * 45).toFixed(1) + '%');
+    praf = requestAnimationFrame(photoLoop);
+  }
+  function stopPhoto() { cancelAnimationFrame(praf); praf = 0; cur = [0, 0]; ['--tx', '--ty', '--sx'].forEach(function (k) { phone.style.removeProperty(k); }); }
+  function onReveal() { revealed = true; cv.classList.add('done'); party(); if (!praf) praf = requestAnimationFrame(photoLoop); }
   function build() {
     if (eng) eng.destroy();
     var r = phone.getBoundingClientRect(); cssW = r.width; cssH = r.height;
@@ -401,9 +419,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   });
   function stop() { if (eng) eng.up(); askMotion(); }
   cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
-  document.getElementById('again').addEventListener('click', party);
+  document.getElementById('again').addEventListener('click', more);
   document.getElementById('reset').addEventListener('click', function () {
-    cancelAnimationFrame(raf); raf = 0; bits = []; draw();
+    cancelAnimationFrame(raf); raf = 0; bits = []; draw(); taps = 0; stopPhoto();
     revealed = false; cv.classList.remove('done');
     if (eng) eng.reset();
   });
@@ -439,13 +457,35 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     }
   }
   function tick() {
-    var alive = false;
+    var keep = [];
     for (var i = 0; i < bits.length; i++) {
-      var b = bits[i]; b.x += b.vx + Math.sin(b.y / 30) * 0.8; b.y += b.vy; b.r += b.vr;
-      if (b.y < cssH + 30) alive = true;
+      var b = bits[i];
+      if (b.vt) { b.vy = Math.min(b.vy + 0.32, b.vt); b.vx *= 0.985; }
+      b.x += b.vx + Math.sin(b.y / 30) * 0.8; b.y += b.vy; b.r += b.vr;
+      if (b.y < cssH + 30) keep.push(b);
     }
-    if (!alive) bits = [];
-    draw(); raf = alive ? requestAnimationFrame(tick) : 0;
+    bits = keep;
+    draw(); raf = bits.length ? requestAnimationFrame(tick) : 0;
+  }
+  var taps = 0;
+  function more() {
+    taps++;
+    if (eng) eng.boost();
+    if (reduce.matches) { sizeConfetti(); makeBits(true); draw(); return; }
+    if (!raf) sizeConfetti();
+    var n = Math.max(0, Math.min(Math.min(90 + taps * 45, 420), 1500 - bits.length));
+    for (var i = 0; i < n; i++) {
+      var burst = i % 2 === 0;
+      bits.push({
+        x: burst ? cssW / 2 + (Math.random() - 0.5) * 120 : Math.random() * cssW,
+        y: burst ? cssH - 90 : -20 - Math.random() * cssH * 0.5,
+        w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+        vx: burst ? (Math.random() - 0.5) * 13 : -1.2 + Math.random() * 2.4,
+        vy: burst ? -(9 + Math.random() * 13) : 2.2 + Math.random() * 3.4,
+        vt: burst ? 3 + Math.random() * 3 : 0,
+        r: Math.random() * 6.3, vr: -0.3 + Math.random() * 0.6, c: colors[i % colors.length], k: (i + taps) % 6 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
   }
   function party() {
     cancelAnimationFrame(raf); raf = 0; sizeConfetti();
@@ -455,6 +495,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   reduce.addEventListener('change', function () {
     if (reduce.matches && raf) { cancelAnimationFrame(raf); raf = 0; makeBits(true); draw(); }
     if (eng) eng.refresh();
+    if (reduce.matches) stopPhoto(); else if (revealed && !praf) praf = requestAnimationFrame(photoLoop);
   });
   window.addEventListener('resize', function () {
     var r = phone.getBoundingClientRect();
