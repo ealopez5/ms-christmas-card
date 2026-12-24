@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu sorpresa de Navidad</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#7a1c22;font-family:'Quicksand',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.phone{position:relative;width:min(100vw,480px);height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background-color:#c8323a;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px);background-size:34px 34px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:8px;padding:56px 16px 20px}
+.deco{position:absolute;inset:0;pointer-events:none}
+.lights{position:absolute;top:0;left:0;width:100%;height:auto}
+.d{position:absolute}
+.blk{position:relative;z-index:2}
+.kicker{font:700 13px 'Quicksand',sans-serif;letter-spacing:3.5px;margin-right:-3.5px;text-transform:uppercase}
+.es{font:500 15px/1.4 'Quicksand',sans-serif;margin:8px 0 0}
+h1{margin:0;font:700 clamp(44px,14vw,56px)/1.05 'Mountains of Christmas',cursive;letter-spacing:1px}
+.sticker{position:relative;z-index:2;flex:0 1 auto;min-height:0;transform:rotate(-4deg);background:#fff;padding:8px;border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.sticker img{display:block;height:clamp(200px,51vh,440px);height:clamp(200px,51dvh,440px);max-width:calc(100vw - 72px);aspect-ratio:280/440;object-fit:cover;object-position:50% 30%;border-radius:11px}
+.bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sub{font:600 15px/1.45 'Quicksand',sans-serif;margin:0;max-width:250px;text-wrap:balance}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:700 15px 'Quicksand',sans-serif;border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer}
+.solid{background:#f2b632;color:#3d2c05;border:0}
+.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.85)}
+.firma{font:700 20px/1.3 'Mountains of Christmas',cursive;letter-spacing:.5px;color:#ffe08a;margin:0}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#scratch{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:grab}
+#scratch.done{pointer-events:none}
+#skip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;background:#a3242b;color:#fff;border:1.5px solid rgba(255,255,255,.75);white-space:nowrap}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (max-height:640px){.phone{padding-top:50px}.d{display:none}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="deco" aria-hidden="true">
+    <svg class="lights" viewBox="0 0 400 62"><path d="M0 8 Q50 40 100 14 T200 14 T300 14 T400 8" fill="none" stroke="#7a1c22" stroke-width="2.5"></path><g stroke="#7a1c22" stroke-width="1"><ellipse cx="26" cy="31" rx="7" ry="10" fill="#7be08f"></ellipse><ellipse cx="62" cy="36" rx="7" ry="10" fill="#f2b632"></ellipse><ellipse cx="100" cy="26" rx="7" ry="10" fill="#4aa8ff"></ellipse><ellipse cx="138" cy="35" rx="7" ry="10" fill="#ff9dbd"></ellipse><ellipse cx="176" cy="33" rx="7" ry="10" fill="#ffffff"></ellipse><ellipse cx="214" cy="29" rx="7" ry="10" fill="#7be08f"></ellipse><ellipse cx="252" cy="36" rx="7" ry="10" fill="#f2b632"></ellipse><ellipse cx="290" cy="30" rx="7" ry="10" fill="#4aa8ff"></ellipse><ellipse cx="328" cy="33" rx="7" ry="10" fill="#ff9dbd"></ellipse><ellipse cx="366" cy="32" rx="7" ry="10" fill="#ffffff"></ellipse></g></svg>
+    <div class="d" style="top: 62px; left: 10px; transform: rotate(-8deg);"><svg width="40" height="50" viewBox="0 0 32 40"><rect x="13" y="33" width="6" height="6" rx="1" fill="#8a5a3a"></rect><path d="M16 19 L30 34 H2 Z" fill="#dff3e6" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path><path d="M16 11 L27 25 H5 Z" fill="#e9f7ee" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path><path d="M16 4 L24 15 H8 Z" fill="#f3fbf5" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></path><path d="M16 0 L17.2 2.8 L20 4 L17.2 5.2 L16 8 L14.8 5.2 L12 4 L14.8 2.8 Z" fill="#f5b82e"></path><circle cx="13" cy="13" r="1.6" fill="#f0453f"></circle><circle cx="19" cy="21" r="1.6" fill="#f5b82e"></circle><circle cx="11" cy="23" r="1.6" fill="#3f9be8"></circle><circle cx="22" cy="30" r="1.6" fill="#f0453f"></circle><circle cx="9" cy="31" r="1.6" fill="#f5b82e"></circle></svg></div>
+    <div class="d" style="top: 70px; right: 12px; transform: rotate(12deg);"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 1 L20.6 12.4 L32.5 12.4 L22.9 19.5 L26.5 31 L17 23.9 L7.5 31 L11.1 19.5 L1.5 12.4 L13.4 12.4 Z" fill="#f5b82e" stroke="#d99a12" stroke-width="1.2" stroke-linejoin="round"></path></svg></div>
+    <div class="d" style="top: 31%; left: 6px; transform: rotate(-6deg);"><svg width="50" height="78" viewBox="0 0 50 78"><path d="M14 30 Q20 50 25 76 M36 28 Q30 50 25 76 M25 38 V76" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.8"></path><ellipse cx="13" cy="17" rx="10.5" ry="13" fill="#4aa8ff"></ellipse><path d="M11 29.5 L15 29.5 L13 33 Z" fill="#4aa8ff"></path><ellipse cx="37" cy="15" rx="10.5" ry="13" fill="#f2b632"></ellipse><path d="M35 27.5 L39 27.5 L37 31 Z" fill="#f2b632"></path><ellipse cx="25" cy="24" rx="10.5" ry="13" fill="#ff9dbd"></ellipse><path d="M23 36.5 L27 36.5 L25 40 Z" fill="#ff9dbd"></path><ellipse cx="21" cy="19" rx="2.4" ry="4" fill="#ffffff" opacity="0.55" transform="rotate(20 21 19)"></ellipse><ellipse cx="9.5" cy="12" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 9.5 12)"></ellipse><ellipse cx="33.5" cy="10" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 33.5 10)"></ellipse></svg></div>
+    <div class="d" style="top: 30%; right: 6px; transform: rotate(0deg);"><svg width="50" height="50" viewBox="0 0 48 48"><path d="M33.0 24.0 L45.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="48.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M30.1 27.5 L38.7 32.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="34.0" r="1.3" fill="#ffffff"></circle><path d="M28.5 31.8 L34.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M24.0 31.0 L24.0 41.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="44.0" r="1.3" fill="#ffffff"></circle><path d="M19.5 31.8 L13.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M17.9 27.5 L9.3 32.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="34.0" r="1.3" fill="#ffffff"></circle><path d="M15.0 24.0 L3.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="0.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M17.9 20.5 L9.3 15.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="14.0" r="1.3" fill="#ffffff"></circle><path d="M19.5 16.2 L13.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M24.0 17.0 L24.0 7.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="4.0" r="1.3" fill="#ffffff"></circle><path d="M28.5 16.2 L34.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M30.1 20.5 L38.7 15.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="14.0" r="1.3" fill="#ffffff"></circle></svg></div>
+    <div class="d" style="top: 48%; right: 8px; transform: rotate(8deg);"><svg width="36" height="38" viewBox="0 0 32 34"><path d="M16 3 C9 3 7 9 7 15 C7 20 5 22 3 25 H29 C27 22 25 20 25 15 C25 9 23 3 16 3 Z" fill="#f5b82e" stroke="#d99a12" stroke-width="1.2" stroke-linejoin="round"></path><circle cx="16" cy="28" r="3" fill="#d99a12"></circle><path d="M10 12 C10 9 12 7 14 6.5" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M11 3 C13 0 19 0 21 3" stroke="#2f9a5c" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></div>
+    <div class="d" style="top: 50%; left: 8px; transform: rotate(0deg);"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M33.0 24.0 L45.0 24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="48.0" cy="24.0" r="1.3" fill="#ffffff"></circle><path d="M30.1 27.5 L38.7 32.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="34.0" r="1.3" fill="#ffd45e"></circle><path d="M28.5 31.8 L34.5 42.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="44.8" r="1.3" fill="#ffffff"></circle><path d="M24.0 31.0 L24.0 41.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="44.0" r="1.3" fill="#ffd45e"></circle><path d="M19.5 31.8 L13.5 42.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="44.8" r="1.3" fill="#ffffff"></circle><path d="M17.9 27.5 L9.3 32.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="34.0" r="1.3" fill="#ffd45e"></circle><path d="M15.0 24.0 L3.0 24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="0.0" cy="24.0" r="1.3" fill="#ffffff"></circle><path d="M17.9 20.5 L9.3 15.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="14.0" r="1.3" fill="#ffd45e"></circle><path d="M19.5 16.2 L13.5 5.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="3.2" r="1.3" fill="#ffffff"></circle><path d="M24.0 17.0 L24.0 7.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="4.0" r="1.3" fill="#ffd45e"></circle><path d="M28.5 16.2 L34.5 5.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="3.2" r="1.3" fill="#ffffff"></circle><path d="M30.1 20.5 L38.7 15.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="14.0" r="1.3" fill="#ffd45e"></circle></svg></div>
+    <div class="d" style="top: 62%; right: 4px; transform: rotate(6deg);"><svg width="50" height="78" viewBox="0 0 50 78"><path d="M14 30 Q20 50 25 76 M36 28 Q30 50 25 76 M25 38 V76" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.8"></path><ellipse cx="13" cy="17" rx="10.5" ry="13" fill="#4aa8ff"></ellipse><path d="M11 29.5 L15 29.5 L13 33 Z" fill="#4aa8ff"></path><ellipse cx="37" cy="15" rx="10.5" ry="13" fill="#f2b632"></ellipse><path d="M35 27.5 L39 27.5 L37 31 Z" fill="#f2b632"></path><ellipse cx="25" cy="24" rx="10.5" ry="13" fill="#ff9dbd"></ellipse><path d="M23 36.5 L27 36.5 L25 40 Z" fill="#ff9dbd"></path><ellipse cx="21" cy="19" rx="2.4" ry="4" fill="#ffffff" opacity="0.55" transform="rotate(20 21 19)"></ellipse><ellipse cx="9.5" cy="12" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 9.5 12)"></ellipse><ellipse cx="33.5" cy="10" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 33.5 10)"></ellipse></svg></div>
+    <div class="d" style="top: 64%; left: 12px; transform: rotate(-10deg);"><svg width="30" height="30" viewBox="0 0 34 34"><path d="M17 1 L20.6 12.4 L32.5 12.4 L22.9 19.5 L26.5 31 L17 23.9 L7.5 31 L11.1 19.5 L1.5 12.4 L13.4 12.4 Z" fill="#f5b82e" stroke="#d99a12" stroke-width="1.2" stroke-linejoin="round"></path></svg></div>
+    <div class="d" style="bottom: 16px; left: 10px; transform: rotate(-7deg);"><svg width="42" height="42" viewBox="0 0 34 34"><rect x="4" y="14" width="26" height="17" rx="2" fill="#2f9a5c" stroke="#1f7a4d" stroke-width="1.2"></rect><rect x="2" y="9" width="30" height="7" rx="2" fill="#41b672" stroke="#1f7a4d" stroke-width="1.2"></rect><rect x="14.5" y="9" width="5" height="22" fill="#f5b82e"></rect><ellipse cx="12" cy="6" rx="5" ry="3" fill="#f5b82e" stroke="#d99a12" stroke-width="1" transform="rotate(20 12 6)"></ellipse><ellipse cx="22" cy="6" rx="5" ry="3" fill="#f5b82e" stroke="#d99a12" stroke-width="1" transform="rotate(-20 22 6)"></ellipse><circle cx="17" cy="8" r="2" fill="#d99a12"></circle></svg></div>
+    <div class="d" style="bottom: 18px; right: 10px; transform: rotate(0deg);"><svg width="46" height="46" viewBox="0 0 48 48"><path d="M33.0 24.0 L45.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="48.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M30.1 27.5 L38.7 32.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="34.0" r="1.3" fill="#ff9dbd"></circle><path d="M28.5 31.8 L34.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M24.0 31.0 L24.0 41.0" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="44.0" r="1.3" fill="#ff9dbd"></circle><path d="M19.5 31.8 L13.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M17.9 27.5 L9.3 32.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="34.0" r="1.3" fill="#ff9dbd"></circle><path d="M15.0 24.0 L3.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="0.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M17.9 20.5 L9.3 15.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="14.0" r="1.3" fill="#ff9dbd"></circle><path d="M19.5 16.2 L13.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M24.0 17.0 L24.0 7.0" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="4.0" r="1.3" fill="#ff9dbd"></circle><path d="M28.5 16.2 L34.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M30.1 20.5 L38.7 15.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="14.0" r="1.3" fill="#ff9dbd"></circle></svg></div>
+    <div class="d" style="top: 24%; left: 30px; transform: rotate(0deg);"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffd45e"></path></svg></div>
+    <div class="d" style="top: 25%; right: 34px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
+    <div class="d" style="top: 44%; left: 34px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
+    <div class="d" style="top: 44%; right: 40px; transform: rotate(0deg);"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffd45e"></path></svg></div>
+    <div class="d" style="top: 76%; left: 40px; transform: rotate(0deg);"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffd45e"></path></svg></div>
+    <div class="d" style="top: 77%; right: 44px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="blk">
+    <div class="kicker">¡Sorpresa, familia!</div>
+    <p class="es">Su regalo es una tarjeta de regalo para</p>
+    <h1>Disneyland</h1>
+  </div>
+  <div class="sticker"><img src="familia.jpg" alt="La familia frente a un castillo: mamá, papá e Isabella en medio, con diademas y gorro de parque"></div>
+  <div class="bottom">
+    <p class="sub">para un día lleno de magia con toda la familia</p>
+    <div class="row">
+      <button class="solid" id="again" type="button">¡Más confeti!</button>
+      <button class="line" id="reset" type="button">Otra vez</button>
+    </div>
+    <p class="firma">Con todo nuestro cariño,<br>los tíos Marta y Erick ♥</p>
+  </div>
+  <canvas id="scratch" role="img" aria-label="Papel de regalo que cubre toda la pantalla. Raspa con el dedo para descubrir la sorpresa."></canvas>
+  <button id="skip" type="button">Abrir sin raspar</button>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</div>
+
+<script>
+(function () {
+  var phone = document.getElementById('phone');
+  var cv = document.getElementById('scratch');
+  var fx = document.getElementById('fx');
+  var skip = document.getElementById('skip');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var eng = null, revealed = false, cssW = 0, cssH = 0;
+
+  function paper(c, W, H, d) {
+    function star(x, y, r, color) {
+      c.fillStyle = color; c.beginPath();
+      for (var i = 0; i < 8; i++) {
+        var a = Math.PI / 4 * i - Math.PI / 2, rr = i % 2 ? r * 0.4 : r;
+        c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      c.closePath(); c.fill();
+    }
+    function pill(x, y, w, h, r) {
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
+      c.fill();
+    }
+    c.fillStyle = '#17603f'; c.fillRect(0, 0, W, H);
+    var step = 46 * d, row = 0;
+    for (var y = step / 2; y < H; y += step, row++) {
+      for (var x = (row % 2 ? step : step / 2); x < W; x += step) {
+        if ((row + Math.round(x / step)) % 2) star(x, y, 8 * d, '#ffd45e');
+        else { c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.arc(x, y, 3 * d, 0, 7); c.fill(); }
+      }
+    }
+    var ry = H * 0.4;
+    c.fillStyle = '#f2b632';
+    c.fillRect(W / 2 - 17 * d, 0, 34 * d, H);
+    c.fillRect(0, ry - 17 * d, W, 34 * d);
+    c.fillStyle = '#ffd45e';
+    c.beginPath(); c.ellipse(W / 2 - 40 * d, ry - 24 * d, 40 * d, 23 * d, 0.5, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(W / 2 + 40 * d, ry - 24 * d, 40 * d, 23 * d, -0.5, 0, 7); c.fill();
+    c.fillStyle = '#e09a12';
+    c.beginPath(); c.arc(W / 2, ry, 15 * d, 0, 7); c.fill();
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    var tw = Math.min(290 * d, W - 40 * d), th = 100 * d, ty = H * 0.1;
+    c.fillStyle = '#fff8ee'; pill((W - tw) / 2, ty, tw, th, 22 * d);
+    c.fillStyle = '#1f7a4d'; c.font = '700 ' + (13 * d) + 'px Quicksand, sans-serif';
+    c.fillText('PARA LA FAMILIA', W / 2, ty + 24 * d);
+    c.fillStyle = '#c8323a'; c.font = '700 ' + (46 * d) + "px 'Mountains of Christmas', cursive";
+    c.fillText('Pérez López', W / 2, ty + 63 * d);
+    var bw = Math.min(310 * d, W - 40 * d), bh = 64 * d, by = H * 0.6;
+    c.fillStyle = '#fff8ee'; pill((W - bw) / 2, by, bw, bh, bh / 2);
+    c.fillStyle = '#a3242b'; c.font = '700 ' + (28 * d) + "px 'Mountains of Christmas', cursive";
+    c.fillText('Raspa toda la pantalla', W / 2, by + bh / 2 + d);
+    var sw = 250 * d, sh = 36 * d, sy = by + bh + 12 * d;
+    c.fillStyle = '#a3242b'; pill((W - sw) / 2, sy, sw, sh, sh / 2);
+    c.fillStyle = '#ffffff'; c.font = '700 ' + (15 * d) + 'px Quicksand, sans-serif';
+    c.fillText('para descubrir tu regalo', W / 2, sy + sh / 2 + d);
+  }
+  function engine(cover, fx, o) {
+    var cssW = o.cssW, cssH = o.cssH, dpr = o.dpr;
+    var W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
+    var paper = document.createElement('canvas'); paper.width = W; paper.height = H;
+    var MW = 192, MH = Math.max(2, Math.round(192 * cssH / cssW));
+    var mask = document.createElement('canvas'); mask.width = MW; mask.height = MH;
+    var mctx = mask.getContext('2d', { willReadFrequently: true });
+    var st = { revealed: false, dissolve: 0, dStart: 0, touch: [0.5, 0.5], touchAt: -1e9, last: null, moves: 0,
+               maskDirty: true, paperDirty: true, raf: 0, fxRaf: 0, fxOn: false, fxStart: 0, dead: false };
+    var HP = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
+    var VS = 'attribute vec2 a; varying vec2 v_uv; void main(){ v_uv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }';
+    var FS_COVER = HP + [
+      'uniform sampler2D u_paper; uniform sampler2D u_mask; uniform float u_time; uniform float u_dissolve; uniform vec2 u_res; uniform vec3 u_touch; varying vec2 v_uv;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float noise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+      '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }',
+      'void main(){',
+      '  vec2 uv = v_uv; float asp = u_res.x / u_res.y; vec2 p = vec2(uv.x * asp, uv.y);',
+      '  float n = noise(p * 6.0) * 0.65 + noise(p * 19.0) * 0.35;',
+      '  float m = texture2D(u_mask, uv).a;',
+      '  float mm = m + (n - 0.5) * 0.3 * step(0.02, m);',
+      '  float sc = smoothstep(0.42, 0.58, mm);',
+      '  float se = smoothstep(0.12, 0.42, mm) * (1.0 - sc);',
+      '  float dv = u_dissolve * 1.25 - 0.1;',
+      '  float dz = smoothstep(n - 0.06, n + 0.06, dv);',
+      '  float de = smoothstep(n - 0.18, n - 0.04, dv) * (1.0 - dz) * step(0.001, u_dissolve);',
+      '  vec3 col = texture2D(u_paper, uv).rgb;',
+      '  float band = sin((uv.x + uv.y * 0.6) * 5.0 - u_time * 1.1);',
+      '  col += smoothstep(0.9, 1.0, band) * 0.16;',
+      '  vec2 gp = p * 230.0; float tw = step(0.9935, hash(floor(gp) + floor(u_time * 5.0))) * (1.0 - smoothstep(0.2, 0.5, length(fract(gp) - 0.5)));',
+      '  col += tw * vec3(1.0, 0.94, 0.7) * 0.9;',
+      '  col = mix(col, vec3(1.0, 0.86, 0.42), clamp(se + de, 0.0, 1.0) * 0.95);',
+      '  float td = distance(p, vec2(u_touch.x * asp, u_touch.y));',
+      '  float sp = (1.0 - smoothstep(0.03, 0.16, td)) * step(0.86, hash(floor(p * 260.0) + floor(u_time * 24.0))) * (1.0 - clamp(u_touch.z * 2.5, 0.0, 1.0));',
+      '  col += sp * vec3(1.0, 0.96, 0.75);',
+      '  float a = (1.0 - sc) * (1.0 - dz);',
+      '  gl_FragColor = vec4(min(col, vec3(1.0)) * a, a);',
+      '}'].join('\n');
+    var FS_FIRE = HP + [
+      'uniform float u_time; uniform vec2 u_res; varying vec2 v_uv;',
+      'float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }',
+      'void main(){',
+      '  float asp = u_res.x / u_res.y; vec2 p = vec2(v_uv.x * asp, v_uv.y); vec3 col = vec3(0.0);',
+      '  for (int i = 0; i < 5; i++) {',
+      '    float fi = float(i); float period = 2.3 + fi * 0.41; float t = u_time / period + fi * 0.37;',
+      '    float id = floor(t) + fi * 17.0; float life = fract(t);',
+      '    vec2 c = vec2((0.14 + 0.72 * h1(id * 7.1)) * asp, 0.3 + 0.62 * h1(id * 3.3 + 1.7));',
+      '    vec3 tint = 0.6 + 0.4 * cos(6.2831 * (h1(id * 1.3) + vec3(0.0, 0.33, 0.67)));',
+      '    tint = mix(tint, vec3(1.0, 0.86, 0.5), 0.4);',
+      '    float fade = (1.0 - life) * (1.0 - life); float e = 1.0 - pow(1.0 - life, 3.0);',
+      '    for (int j = 0; j < 26; j++) {',
+      '      float fj = float(j); float ang = 6.2831 * fj / 26.0 + h1(id + fj) * 0.5;',
+      '      float spd = 0.13 + 0.11 * h1(id * 1.7 + fj * 3.1);',
+      '      vec2 q = c + vec2(cos(ang), sin(ang)) * spd * e; q.y -= 0.09 * life * life;',
+      '      float dd = length(p - q); float tw = 0.65 + 0.35 * sin(u_time * 18.0 + fj * 7.0);',
+      '      col += tint * fade * tw * smoothstep(0.0, 0.07, life) * 0.00016 / (dd * dd + 0.00004);',
+      '    }',
+      '    col += tint * (1.0 - smoothstep(0.0, 0.1, life)) * 0.00022 / (dot(p - c, p - c) + 0.0009);',
+      '  }',
+      '  col = min(col, vec3(1.0)); float a = max(col.r, max(col.g, col.b));',
+      '  gl_FragColor = vec4(col, a);',
+      '}'].join('\n');
+
+    function setup(canvas, fsSrc) {
+      var gl = null;
+      try { gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) {}
+      if (!gl) return null;
+      function sh(type, src) {
+        var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('shader', gl.getShaderInfoLog(s)); return null; }
+        return s;
+      }
+      var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return { gl: gl, broken: true };
+      var p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return { gl: gl, broken: true };
+      gl.useProgram(p);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      return { gl: gl, p: p, u: function (n) { return gl.getUniformLocation(p, n); } };
+    }
+    function mkTex(gl, unit) {
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return t;
+    }
+    function upload(gl, unit, t, src) {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    }
+
+    cover.width = W; cover.height = H;
+    var G = setup(cover, FS_COVER), c2 = null, tP = null, tM = null, U = null;
+    if (G && !G.broken) {
+      tP = mkTex(G.gl, 0); tM = mkTex(G.gl, 1);
+      U = { paper: G.u('u_paper'), mask: G.u('u_mask'), time: G.u('u_time'), dis: G.u('u_dissolve'), res: G.u('u_res'), touch: G.u('u_touch') };
+      G.gl.uniform1i(U.paper, 0); G.gl.uniform1i(U.mask, 1);
+    } else if (!G) { try { c2 = cover.getContext('2d'); } catch (e) {} }
+    var FW = Math.max(2, Math.round(cssW * 0.6)), FH = Math.max(2, Math.round(cssH * 0.6));
+    fx.width = FW; fx.height = FH;
+    var F = setup(fx, FS_FIRE), FU = null;
+    if (F && F.broken) F = null;
+    if (F) FU = { time: F.u('u_time'), res: F.u('u_res') };
+
+    function clearMask() { mctx.clearRect(0, 0, MW, MH); st.maskDirty = true; }
+    function drawPaper() {
+      var c = paper.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+      o.paint(c, W, H, dpr); st.paperDirty = true;
+    }
+    function renderCover(now) {
+      if (U) {
+        var gl = G.gl; gl.viewport(0, 0, W, H);
+        if (st.paperDirty) { upload(gl, 0, tP, paper); st.paperDirty = false; }
+        if (st.maskDirty) { upload(gl, 1, tM, mask); st.maskDirty = false; }
+        gl.uniform1f(U.time, (now / 1000) % 600); gl.uniform1f(U.dis, st.dissolve); gl.uniform2f(U.res, W, H);
+        gl.uniform3f(U.touch, st.touch[0], 1 - st.touch[1], (now - st.touchAt) / 1000);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      } else if (c2) {
+        c2.globalCompositeOperation = 'source-over'; c2.globalAlpha = 1; c2.clearRect(0, 0, W, H);
+        if (st.dissolve < 1) {
+          c2.globalAlpha = 1 - st.dissolve; c2.drawImage(paper, 0, 0); c2.globalAlpha = 1;
+          c2.globalCompositeOperation = 'destination-out'; c2.drawImage(mask, 0, 0, W, H);
+          c2.globalCompositeOperation = 'source-over';
+        }
+      }
+    }
+    function loop(now) {
+      st.raf = 0; if (st.dead) return;
+      if (st.revealed && st.dissolve < 1) st.dissolve = o.reduce() ? 1 : Math.min(1, (now - st.dStart) / 1100);
+      renderCover(now);
+      if (st.dissolve < 1 && !o.reduce()) st.raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!st.raf && !st.dead) st.raf = requestAnimationFrame(loop); }
+    function fxFrame(now) {
+      st.fxRaf = 0; if (!st.fxOn || st.dead || !F) return;
+      var gl = F.gl; gl.viewport(0, 0, FW, FH);
+      gl.uniform1f(FU.time, o.reduce() ? 1.15 : 0.35 + (now - st.fxStart) / 1000); gl.uniform2f(FU.res, FW, FH);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!o.reduce()) st.fxRaf = requestAnimationFrame(fxFrame);
+    }
+    function startFx() { if (!F) return; st.fxOn = true; st.fxStart = performance.now(); if (!st.fxRaf) st.fxRaf = requestAnimationFrame(fxFrame); }
+    function stopFx() {
+      st.fxOn = false; if (st.fxRaf) { cancelAnimationFrame(st.fxRaf); st.fxRaf = 0; }
+      if (F) { F.gl.clearColor(0, 0, 0, 0); F.gl.clear(F.gl.COLOR_BUFFER_BIT); }
+    }
+    function check() {
+      if (st.revealed) return;
+      var dt = mctx.getImageData(0, 0, MW, MH).data, n = 0, t = 0;
+      for (var i = 3; i < dt.length; i += 16) { t++; if (dt[i] > 128) n++; }
+      if (n / t > 0.42) api.reveal();
+    }
+    function stroke(x, y) {
+      var px = x * MW, py = y * MH, r = Math.max(3, 36 / cssW * MW);
+      mctx.strokeStyle = '#fff'; mctx.fillStyle = '#fff'; mctx.lineCap = 'round'; mctx.lineJoin = 'round'; mctx.lineWidth = r * 2;
+      if (st.last) { mctx.beginPath(); mctx.moveTo(st.last[0], st.last[1]); mctx.lineTo(px, py); mctx.stroke(); }
+      mctx.beginPath(); mctx.arc(px, py, r, 0, 7); mctx.fill();
+      st.last = [px, py]; st.maskDirty = true; st.touch = [x, y]; st.touchAt = performance.now();
+      if (++st.moves % 8 === 0) check();
+      kick();
+    }
+    var api = {
+      down: function (x, y) { if (st.revealed) return; st.last = null; stroke(x, y); },
+      move: function (x, y) { if (st.revealed || !st.last) return; stroke(x, y); },
+      up: function () { if (st.last) { st.last = null; check(); } },
+      reveal: function () {
+        if (st.revealed) return;
+        st.revealed = true; st.last = null; st.dStart = performance.now(); kick(); startFx();
+        if (o.onReveal) o.onReveal();
+      },
+      reset: function () { stopFx(); clearMask(); st.revealed = false; st.dissolve = 0; st.moves = 0; st.last = null; kick(); },
+      repaint: function () { if (st.moves === 0 && !st.revealed) { drawPaper(); kick(); } },
+      refresh: function () { kick(); if (st.fxOn && !st.fxRaf) st.fxRaf = requestAnimationFrame(fxFrame); },
+      scratched: function () { return st.moves > 0 || st.revealed; },
+      destroy: function () { st.dead = true; cancelAnimationFrame(st.raf); cancelAnimationFrame(st.fxRaf); }
+    };
+    clearMask(); drawPaper();
+    if (G && G.broken) { st.revealed = true; st.dissolve = 1; if (o.onReveal) setTimeout(o.onReveal, 0); }
+    kick();
+    return api;
+  }
+
+  function onReveal() { revealed = true; cv.classList.add('done'); skip.hidden = true; party(); }
+  function build() {
+    if (eng) eng.destroy();
+    var r = phone.getBoundingClientRect(); cssW = r.width; cssH = r.height;
+    eng = engine(cv, fx, { cssW: cssW, cssH: cssH, dpr: Math.min(window.devicePixelRatio || 1, 2), paint: paper,
+      reduce: function () { return reduce.matches; }, onReveal: onReveal });
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+  cv.addEventListener('pointerdown', function (e) {
+    if (revealed || !eng) return;
+    e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var q = pos(e); eng.down(q[0], q[1]);
+  });
+  cv.addEventListener('pointermove', function (e) { if (revealed || !eng) return; e.preventDefault(); var q = pos(e); eng.move(q[0], q[1]); });
+  function stop() { if (eng) eng.up(); }
+  cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+  skip.addEventListener('click', function () { if (eng) eng.reveal(); });
+  document.getElementById('again').addEventListener('click', party);
+  document.getElementById('reset').addEventListener('click', function () {
+    cancelAnimationFrame(raf); raf = 0; bits = []; draw();
+    revealed = false; cv.classList.remove('done'); skip.hidden = false;
+    if (eng) eng.reset();
+  });
+
+  /* confetti */
+  var cc = document.getElementById('confetti'), c2 = cc.getContext('2d');
+  var bits = [], raf = 0, colors = ['#ff5a52', '#f2b632', '#4aa8ff', '#ff8fb6', '#7be08f', '#ffffff'];
+  function sizeConfetti() {
+    var r = phone.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cssW = r.width; cssH = r.height; cc.width = cssW * dpr; cc.height = cssH * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeBits(still) {
+    bits = [];
+    for (var i = 0; i < 190; i++) bits.push({
+      x: Math.random() * cssW, y: still ? Math.random() * cssH : -20 - Math.random() * cssH * 0.9,
+      w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, vx: -1.2 + Math.random() * 2.4, vy: 2.2 + Math.random() * 3.4,
+      r: Math.random() * 6.3, vr: -0.2 + Math.random() * 0.4, c: colors[i % colors.length], round: i % 5 === 0 });
+  }
+  function draw() {
+    c2.clearRect(0, 0, cssW, cssH);
+    for (var i = 0; i < bits.length; i++) {
+      var b = bits[i]; c2.save(); c2.translate(b.x, b.y); c2.rotate(b.r); c2.fillStyle = b.c;
+      if (b.round) { c2.beginPath(); c2.arc(0, 0, b.w / 2, 0, 7); c2.fill(); }
+      else c2.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 1.7)) + 1);
+      c2.restore();
+    }
+  }
+  function tick() {
+    var alive = false;
+    for (var i = 0; i < bits.length; i++) {
+      var b = bits[i]; b.x += b.vx + Math.sin(b.y / 30) * 0.8; b.y += b.vy; b.r += b.vr;
+      if (b.y < cssH + 30) alive = true;
+    }
+    if (!alive) bits = [];
+    draw(); raf = alive ? requestAnimationFrame(tick) : 0;
+  }
+  function party() {
+    cancelAnimationFrame(raf); raf = 0; sizeConfetti();
+    if (reduce.matches) { makeBits(true); draw(); return; }
+    makeBits(false); raf = requestAnimationFrame(tick);
+  }
+  reduce.addEventListener('change', function () {
+    if (reduce.matches && raf) { cancelAnimationFrame(raf); raf = 0; makeBits(true); draw(); }
+    if (eng) eng.refresh();
+  });
+  window.addEventListener('resize', function () {
+    var r = phone.getBoundingClientRect();
+    if (revealed) { sizeConfetti(); draw(); return; }
+    if (eng && !eng.scratched() && (Math.abs(r.width - cssW) > 2 || Math.abs(r.height - cssH) > 2)) build();
+  });
+  build();
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load("700 46px 'Mountains of Christmas'"), document.fonts.load('700 15px Quicksand')])
+      .then(function () { if (eng) eng.repaint(); }, function () {});
+  }
+})();
+</script>
+</body>
+</html>
