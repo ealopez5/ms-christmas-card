@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:#7a1c22;font-family:'Quicksand',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.phone{position:relative;width:min(100vw,480px);height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background-color:#c8323a;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px);background-size:34px 34px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:8px;padding:56px 16px 20px}
+.phone{position:relative;width:min(100vw,480px);height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background-color:#c8323a;background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.5px,transparent 2px);background-size:34px 34px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px;padding:48px 12px 14px}
 .deco{position:absolute;inset:0;pointer-events:none}
 .lights{position:absolute;top:0;left:0;width:100%;height:auto}
 .d{position:absolute}
@@ -20,18 +20,20 @@ body{background:#7a1c22;font-family:'Quicksand',system-ui,sans-serif;overflow:hi
 .es{font:500 15px/1.4 'Quicksand',sans-serif;margin:8px 0 0}
 h1{margin:0;font:700 clamp(44px,14vw,56px)/1.05 'Mountains of Christmas',cursive;letter-spacing:1px}
 .sticker{position:relative;z-index:2;flex:0 1 auto;min-height:0;transform:rotate(-4deg);background:#fff;padding:8px;border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
-.sticker img{display:block;height:clamp(200px,51vh,440px);height:clamp(200px,51dvh,440px);max-width:calc(100vw - 72px);aspect-ratio:280/440;object-fit:cover;object-position:50% 30%;border-radius:11px}
-.bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
-.sub{font:600 15px/1.45 'Quicksand',sans-serif;margin:0;max-width:250px;text-wrap:balance}
+.sticker img{display:block;width:min(calc(min(100vw,480px) - 66px),calc((100vh - 330px)*.75));width:min(calc(min(100vw,480px) - 66px),calc((100dvh - 330px)*.75));min-width:170px;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%;border-radius:11px}
+.badge{position:absolute;right:-12px;bottom:-16px;width:96px;height:96px;border-radius:50%;background:#f2b632;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);transform:rotate(9deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3d2c05;line-height:1.1}
+.badge b{font:700 23px 'Quicksand',sans-serif}
+.badge span{font:700 9.5px 'Quicksand',sans-serif;letter-spacing:.3px;max-width:64px;text-align:center}
+.bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sub{font:600 14.5px/1.4 'Quicksand',sans-serif;margin:0;max-width:300px;text-wrap:balance}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 button{font:700 15px 'Quicksand',sans-serif;border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer}
 .solid{background:#f2b632;color:#3d2c05;border:0}
 .line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.85)}
-.firma{font:700 20px/1.3 'Mountains of Christmas',cursive;letter-spacing:.5px;color:#ffe08a;margin:0}
+.firma{font:600 14px/1.4 'Quicksand',sans-serif;color:#fff;margin:0;text-wrap:balance}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #scratch{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:grab}
 #scratch.done{pointer-events:none}
-#skip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;background:#a3242b;color:#fff;border:1.5px solid rgba(255,255,255,.75);white-space:nowrap}
 #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -50,8 +52,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <div class="d" style="top: 50%; left: 8px; transform: rotate(0deg);"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M33.0 24.0 L45.0 24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="48.0" cy="24.0" r="1.3" fill="#ffffff"></circle><path d="M30.1 27.5 L38.7 32.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="34.0" r="1.3" fill="#ffd45e"></circle><path d="M28.5 31.8 L34.5 42.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="44.8" r="1.3" fill="#ffffff"></circle><path d="M24.0 31.0 L24.0 41.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="44.0" r="1.3" fill="#ffd45e"></circle><path d="M19.5 31.8 L13.5 42.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="44.8" r="1.3" fill="#ffffff"></circle><path d="M17.9 27.5 L9.3 32.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="34.0" r="1.3" fill="#ffd45e"></circle><path d="M15.0 24.0 L3.0 24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="0.0" cy="24.0" r="1.3" fill="#ffffff"></circle><path d="M17.9 20.5 L9.3 15.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="14.0" r="1.3" fill="#ffd45e"></circle><path d="M19.5 16.2 L13.5 5.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="3.2" r="1.3" fill="#ffffff"></circle><path d="M24.0 17.0 L24.0 7.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="4.0" r="1.3" fill="#ffd45e"></circle><path d="M28.5 16.2 L34.5 5.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="3.2" r="1.3" fill="#ffffff"></circle><path d="M30.1 20.5 L38.7 15.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="14.0" r="1.3" fill="#ffd45e"></circle></svg></div>
     <div class="d" style="top: 62%; right: 4px; transform: rotate(6deg);"><svg width="50" height="78" viewBox="0 0 50 78"><path d="M14 30 Q20 50 25 76 M36 28 Q30 50 25 76 M25 38 V76" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.8"></path><ellipse cx="13" cy="17" rx="10.5" ry="13" fill="#4aa8ff"></ellipse><path d="M11 29.5 L15 29.5 L13 33 Z" fill="#4aa8ff"></path><ellipse cx="37" cy="15" rx="10.5" ry="13" fill="#f2b632"></ellipse><path d="M35 27.5 L39 27.5 L37 31 Z" fill="#f2b632"></path><ellipse cx="25" cy="24" rx="10.5" ry="13" fill="#ff9dbd"></ellipse><path d="M23 36.5 L27 36.5 L25 40 Z" fill="#ff9dbd"></path><ellipse cx="21" cy="19" rx="2.4" ry="4" fill="#ffffff" opacity="0.55" transform="rotate(20 21 19)"></ellipse><ellipse cx="9.5" cy="12" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 9.5 12)"></ellipse><ellipse cx="33.5" cy="10" rx="2.2" ry="3.8" fill="#ffffff" opacity="0.5" transform="rotate(20 33.5 10)"></ellipse></svg></div>
     <div class="d" style="top: 64%; left: 12px; transform: rotate(-10deg);"><svg width="30" height="30" viewBox="0 0 34 34"><path d="M17 1 L20.6 12.4 L32.5 12.4 L22.9 19.5 L26.5 31 L17 23.9 L7.5 31 L11.1 19.5 L1.5 12.4 L13.4 12.4 Z" fill="#f5b82e" stroke="#d99a12" stroke-width="1.2" stroke-linejoin="round"></path></svg></div>
-    <div class="d" style="bottom: 16px; left: 10px; transform: rotate(-7deg);"><svg width="42" height="42" viewBox="0 0 34 34"><rect x="4" y="14" width="26" height="17" rx="2" fill="#2f9a5c" stroke="#1f7a4d" stroke-width="1.2"></rect><rect x="2" y="9" width="30" height="7" rx="2" fill="#41b672" stroke="#1f7a4d" stroke-width="1.2"></rect><rect x="14.5" y="9" width="5" height="22" fill="#f5b82e"></rect><ellipse cx="12" cy="6" rx="5" ry="3" fill="#f5b82e" stroke="#d99a12" stroke-width="1" transform="rotate(20 12 6)"></ellipse><ellipse cx="22" cy="6" rx="5" ry="3" fill="#f5b82e" stroke="#d99a12" stroke-width="1" transform="rotate(-20 22 6)"></ellipse><circle cx="17" cy="8" r="2" fill="#d99a12"></circle></svg></div>
-    <div class="d" style="bottom: 18px; right: 10px; transform: rotate(0deg);"><svg width="46" height="46" viewBox="0 0 48 48"><path d="M33.0 24.0 L45.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="48.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M30.1 27.5 L38.7 32.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="34.0" r="1.3" fill="#ff9dbd"></circle><path d="M28.5 31.8 L34.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M24.0 31.0 L24.0 41.0" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="44.0" r="1.3" fill="#ff9dbd"></circle><path d="M19.5 31.8 L13.5 42.2" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="44.8" r="1.3" fill="#ffd45e"></circle><path d="M17.9 27.5 L9.3 32.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="34.0" r="1.3" fill="#ff9dbd"></circle><path d="M15.0 24.0 L3.0 24.0" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="0.0" cy="24.0" r="1.3" fill="#ffd45e"></circle><path d="M17.9 20.5 L9.3 15.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="6.7" cy="14.0" r="1.3" fill="#ff9dbd"></circle><path d="M19.5 16.2 L13.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="12.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M24.0 17.0 L24.0 7.0" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="24.0" cy="4.0" r="1.3" fill="#ff9dbd"></circle><path d="M28.5 16.2 L34.5 5.8" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"></path><circle cx="36.0" cy="3.2" r="1.3" fill="#ffd45e"></circle><path d="M30.1 20.5 L38.7 15.5" stroke="#ff9dbd" stroke-width="2" stroke-linecap="round"></path><circle cx="41.3" cy="14.0" r="1.3" fill="#ff9dbd"></circle></svg></div>
+
+
     <div class="d" style="top: 24%; left: 30px; transform: rotate(0deg);"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffd45e"></path></svg></div>
     <div class="d" style="top: 25%; right: 34px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
     <div class="d" style="top: 44%; left: 34px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
@@ -60,22 +62,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <div class="d" style="top: 77%; right: 44px; transform: rotate(0deg);"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9.7 6.3 L16 8 L9.7 9.7 L8 16 L6.3 9.7 L0 8 L6.3 6.3 Z" fill="#ffffff"></path></svg></div>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="sticker"><img src="familia.jpg" alt="La familia frente a un castillo: mamá, papá e Isabella en medio, con diademas y gorro de parque"><span class="badge"><b>$1,000</b><span>tarjeta de regalo</span></span></div>
   <div class="blk">
     <div class="kicker">¡Sorpresa, familia!</div>
-    <p class="es">Su regalo es una tarjeta de regalo para</p>
+    <p class="es">Su regalo es una tarjeta de regalo de $1,000 para</p>
     <h1>Disneyland</h1>
   </div>
-  <div class="sticker"><img src="familia.jpg" alt="La familia frente a un castillo: mamá, papá e Isabella en medio, con diademas y gorro de parque"></div>
   <div class="bottom">
-    <p class="sub">para un día lleno de magia con toda la familia</p>
+    <p class="sub">para que la usen como quieran, por ejemplo en su paquete de hotel</p>
     <div class="row">
       <button class="solid" id="again" type="button">¡Más confeti!</button>
       <button class="line" id="reset" type="button">Otra vez</button>
     </div>
-    <p class="firma">Con todo nuestro cariño,<br>los tíos Marta y Erick ♥</p>
+    <p class="firma">Con todo nuestro cariño, los tíos Marta y Erick ♥</p>
   </div>
   <canvas id="scratch" role="img" aria-label="Papel de regalo que cubre toda la pantalla. Raspa con el dedo para descubrir la sorpresa."></canvas>
-  <button id="skip" type="button">Abrir sin raspar</button>
   <canvas id="confetti" aria-hidden="true"></canvas>
 </div>
 
@@ -84,7 +85,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   var phone = document.getElementById('phone');
   var cv = document.getElementById('scratch');
   var fx = document.getElementById('fx');
-  var skip = document.getElementById('skip');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var eng = null, revealed = false, cssW = 0, cssH = 0;
 
@@ -114,11 +114,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     c.fillStyle = '#f2b632';
     c.fillRect(W / 2 - 17 * d, 0, 34 * d, H);
     c.fillRect(0, ry - 17 * d, W, 34 * d);
-    c.fillStyle = '#ffd45e';
-    c.beginPath(); c.ellipse(W / 2 - 40 * d, ry - 24 * d, 40 * d, 23 * d, 0.5, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(W / 2 + 40 * d, ry - 24 * d, 40 * d, 23 * d, -0.5, 0, 7); c.fill();
-    c.fillStyle = '#e09a12';
-    c.beginPath(); c.arc(W / 2, ry, 15 * d, 0, 7); c.fill();
+    c.fillStyle = 'rgba(160,100,0,0.28)';
+    c.fillRect(W / 2 - 17 * d, 0, 3 * d, H); c.fillRect(W / 2 + 14 * d, 0, 3 * d, H);
+    c.fillRect(0, ry - 17 * d, W, 3 * d); c.fillRect(0, ry + 14 * d, W, 3 * d);
     c.textAlign = 'center'; c.textBaseline = 'middle';
     var tw = Math.min(290 * d, W - 40 * d), th = 100 * d, ty = H * 0.1;
     c.fillStyle = '#fff8ee'; pill((W - tw) / 2, ty, tw, th, 22 * d);
@@ -128,7 +126,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     c.fillText('Pérez López', W / 2, ty + 63 * d);
     var bw = Math.min(310 * d, W - 40 * d), bh = 64 * d, by = H * 0.6;
     c.fillStyle = '#fff8ee'; pill((W - bw) / 2, by, bw, bh, bh / 2);
-    c.fillStyle = '#a3242b'; c.font = '700 ' + (28 * d) + "px 'Mountains of Christmas', cursive";
+    c.fillStyle = '#a3242b'; c.font = '700 ' + (23 * d) + 'px Quicksand, sans-serif';
     c.fillText('Raspa toda la pantalla', W / 2, by + bh / 2 + d);
     var sw = 250 * d, sh = 36 * d, sy = by + bh + 12 * d;
     c.fillStyle = '#a3242b'; pill((W - sw) / 2, sy, sw, sh, sh / 2);
@@ -143,11 +141,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     var mask = document.createElement('canvas'); mask.width = MW; mask.height = MH;
     var mctx = mask.getContext('2d', { willReadFrequently: true });
     var st = { revealed: false, dissolve: 0, dStart: 0, touch: [0.5, 0.5], touchAt: -1e9, last: null, moves: 0,
-               maskDirty: true, paperDirty: true, raf: 0, fxRaf: 0, fxOn: false, fxStart: 0, dead: false };
+               maskDirty: true, paperDirty: true, raf: 0, fxRaf: 0, fxOn: false, fxStart: 0, dead: false, tilt: [0, 0] };
     var HP = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
     var VS = 'attribute vec2 a; varying vec2 v_uv; void main(){ v_uv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }';
     var FS_COVER = HP + [
-      'uniform sampler2D u_paper; uniform sampler2D u_mask; uniform float u_time; uniform float u_dissolve; uniform vec2 u_res; uniform vec3 u_touch; varying vec2 v_uv;',
+      'uniform sampler2D u_paper; uniform sampler2D u_mask; uniform sampler2D u_bow; uniform vec2 u_bowSize; uniform float u_time; uniform float u_dissolve; uniform vec2 u_res; uniform vec3 u_touch; uniform vec2 u_tilt; varying vec2 v_uv;',
       'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
       'float noise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);',
       '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }',
@@ -162,8 +160,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       '  float dz = smoothstep(n - 0.06, n + 0.06, dv);',
       '  float de = smoothstep(n - 0.18, n - 0.04, dv) * (1.0 - dz) * step(0.001, u_dissolve);',
       '  vec3 col = texture2D(u_paper, uv).rgb;',
-      '  float band = sin((uv.x + uv.y * 0.6) * 5.0 - u_time * 1.1);',
-      '  col += smoothstep(0.9, 1.0, band) * 0.16;',
+      '  vec2 bcp = vec2(0.5 * asp, 0.6) + vec2(u_tilt.x * 0.02, -u_tilt.y * 0.014);',
+      '  float ba = 0.05 * sin(u_time * 1.5) + u_tilt.x * 0.16;',
+      '  vec2 bd = p - bcp; bd = vec2(bd.x * cos(ba) - bd.y * sin(ba), bd.x * sin(ba) + bd.y * cos(ba));',
+      '  bd.x *= 1.0 + 0.03 * sin(u_time * 2.1);',
+      '  vec2 bq = bd / u_bowSize + vec2(0.5, 0.579);',
+      '  float inb = step(0.0, bq.x) * step(bq.x, 1.0) * step(0.0, bq.y) * step(bq.y, 1.0);',
+      '  vec4 bwc = texture2D(u_bow, clamp(bq, 0.0, 1.0)) * inb;',
+      '  vec2 sq = bq + vec2(-0.03 - u_tilt.x * 0.04, 0.055 - u_tilt.y * 0.03);',
+      '  float sha = texture2D(u_bow, clamp(sq, 0.0, 1.0)).a * step(0.0, sq.x) * step(sq.x, 1.0) * step(0.0, sq.y) * step(sq.y, 1.0);',
+      '  col *= 1.0 - 0.3 * sha * (1.0 - bwc.a);',
+      '  col = mix(col, bwc.rgb, bwc.a);',
+      '  float band = 0.5 + 0.5 * sin((uv.x + uv.y * 0.6) * 3.0 - u_time * 0.55 - u_tilt.x * 3.5);',
+      '  col += pow(band, 5.0) * 0.1;',
+      '  vec2 hc = vec2((0.5 + u_tilt.x * 0.45) * asp, 0.55 - u_tilt.y * 0.4);',
+      '  float hd = distance(p, hc); col += exp(-hd * hd * 5.0) * 0.1;',
       '  vec2 gp = p * 230.0; float tw = step(0.9935, hash(floor(gp) + floor(u_time * 5.0))) * (1.0 - smoothstep(0.2, 0.5, length(fract(gp) - 0.5)));',
       '  col += tw * vec3(1.0, 0.94, 0.7) * 0.9;',
       '  col = mix(col, vec3(1.0, 0.86, 0.42), clamp(se + de, 0.0, 1.0) * 0.95);',
@@ -229,12 +240,44 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     }
 
+
+    var BWc = 240, BHc = 190, KX = 120, KY = 80;
+    var bow = document.createElement('canvas'); bow.width = Math.round(BWc * dpr); bow.height = Math.round(BHc * dpr);
+    function drawBow() {
+      var b = bow.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0); b.clearRect(0, 0, BWc, BHc);
+      b.lineJoin = 'round'; b.lineCap = 'round';
+      function tail(sx) {
+        b.beginPath(); b.moveTo(KX + sx * 4, KY + 6); b.lineTo(KX + sx * 58, KY + 96); b.lineTo(KX + sx * 40, KY + 84);
+        b.lineTo(KX + sx * 30, KY + 104); b.lineTo(KX - sx * 8, KY + 10); b.closePath();
+        b.fillStyle = '#eaa91f'; b.fill(); b.strokeStyle = '#c4860c'; b.lineWidth = 2; b.stroke();
+        b.beginPath(); b.moveTo(KX + sx * 6, KY + 22); b.lineTo(KX + sx * 40, KY + 84); b.strokeStyle = 'rgba(255,240,180,0.55)'; b.lineWidth = 2; b.stroke();
+      }
+      function loop(sx) {
+        b.beginPath(); b.moveTo(KX, KY);
+        b.bezierCurveTo(KX + sx * 26, KY - 74, KX + sx * 122, KY - 66, KX + sx * 110, KY - 4);
+        b.bezierCurveTo(KX + sx * 104, KY + 38, KX + sx * 40, KY + 30, KX, KY + 4); b.closePath();
+        b.fillStyle = '#ffd24a'; b.fill(); b.strokeStyle = '#c4860c'; b.lineWidth = 2.2; b.stroke();
+        b.beginPath(); b.moveTo(KX + sx * 16, KY - 4);
+        b.bezierCurveTo(KX + sx * 40, KY - 40, KX + sx * 88, KY - 38, KX + sx * 84, KY - 6);
+        b.bezierCurveTo(KX + sx * 80, KY + 14, KX + sx * 44, KY + 12, KX + sx * 16, KY + 2); b.closePath();
+        b.fillStyle = '#d6940f'; b.fill();
+        b.beginPath(); b.moveTo(KX + sx * 30, KY - 46); b.bezierCurveTo(KX + sx * 58, KY - 60, KX + sx * 90, KY - 52, KX + sx * 100, KY - 28);
+        b.strokeStyle = 'rgba(255,248,210,0.8)'; b.lineWidth = 3; b.stroke();
+        b.beginPath(); b.moveTo(KX + sx * 12, KY - 2); b.lineTo(KX + sx * 30, KY - 12); b.moveTo(KX + sx * 12, KY + 4); b.lineTo(KX + sx * 32, KY + 8);
+        b.strokeStyle = '#c4860c'; b.lineWidth = 1.6; b.stroke();
+      }
+      tail(-1); tail(1); loop(-1); loop(1);
+      b.beginPath(); if (b.roundRect) b.roundRect(KX - 17, KY - 20, 34, 42, 11); else b.rect(KX - 17, KY - 20, 34, 42);
+      b.fillStyle = '#f2b632'; b.fill(); b.strokeStyle = '#c4860c'; b.lineWidth = 2.2; b.stroke();
+      b.beginPath(); b.moveTo(KX - 8, KY - 12); b.quadraticCurveTo(KX - 11, KY, KX - 8, KY + 13); b.strokeStyle = 'rgba(255,248,210,0.8)'; b.lineWidth = 3; b.stroke();
+    }
+
     cover.width = W; cover.height = H;
-    var G = setup(cover, FS_COVER), c2 = null, tP = null, tM = null, U = null;
+    var G = setup(cover, FS_COVER), c2 = null, tP = null, tM = null, tB = null, U = null;
     if (G && !G.broken) {
-      tP = mkTex(G.gl, 0); tM = mkTex(G.gl, 1);
-      U = { paper: G.u('u_paper'), mask: G.u('u_mask'), time: G.u('u_time'), dis: G.u('u_dissolve'), res: G.u('u_res'), touch: G.u('u_touch') };
-      G.gl.uniform1i(U.paper, 0); G.gl.uniform1i(U.mask, 1);
+      tP = mkTex(G.gl, 0); tM = mkTex(G.gl, 1); tB = mkTex(G.gl, 2);
+      U = { paper: G.u('u_paper'), mask: G.u('u_mask'), time: G.u('u_time'), dis: G.u('u_dissolve'), res: G.u('u_res'), touch: G.u('u_touch'), tilt: G.u('u_tilt'), bow: G.u('u_bow'), bowSize: G.u('u_bowSize') };
+      G.gl.uniform1i(U.paper, 0); G.gl.uniform1i(U.mask, 1); G.gl.uniform1i(U.bow, 2);
     } else if (!G) { try { c2 = cover.getContext('2d'); } catch (e) {} }
     var FW = Math.max(2, Math.round(cssW * 0.6)), FH = Math.max(2, Math.round(cssH * 0.6));
     fx.width = FW; fx.height = FH;
@@ -245,20 +288,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     function clearMask() { mctx.clearRect(0, 0, MW, MH); st.maskDirty = true; }
     function drawPaper() {
       var c = paper.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
-      o.paint(c, W, H, dpr); st.paperDirty = true;
+      o.paint(c, W, H, dpr); drawBow(); st.paperDirty = true;
     }
     function renderCover(now) {
       if (U) {
         var gl = G.gl; gl.viewport(0, 0, W, H);
-        if (st.paperDirty) { upload(gl, 0, tP, paper); st.paperDirty = false; }
+        if (st.paperDirty) { upload(gl, 0, tP, paper); upload(gl, 2, tB, bow); st.paperDirty = false; }
+        gl.uniform2f(U.bowSize, BWc / cssH, BHc / cssH);
         if (st.maskDirty) { upload(gl, 1, tM, mask); st.maskDirty = false; }
         gl.uniform1f(U.time, (now / 1000) % 600); gl.uniform1f(U.dis, st.dissolve); gl.uniform2f(U.res, W, H);
         gl.uniform3f(U.touch, st.touch[0], 1 - st.touch[1], (now - st.touchAt) / 1000);
+        var tt = o.tilt ? o.tilt() : [0, 0];
+        st.tilt[0] += (tt[0] - st.tilt[0]) * 0.07; st.tilt[1] += (tt[1] - st.tilt[1]) * 0.07;
+        gl.uniform2f(U.tilt, st.tilt[0], st.tilt[1]);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       } else if (c2) {
         c2.globalCompositeOperation = 'source-over'; c2.globalAlpha = 1; c2.clearRect(0, 0, W, H);
         if (st.dissolve < 1) {
-          c2.globalAlpha = 1 - st.dissolve; c2.drawImage(paper, 0, 0); c2.globalAlpha = 1;
+          c2.globalAlpha = 1 - st.dissolve; c2.drawImage(paper, 0, 0); c2.drawImage(bow, (W - bow.width) / 2, H * 0.4 - KY * dpr); c2.globalAlpha = 1;
           c2.globalCompositeOperation = 'destination-out'; c2.drawImage(mask, 0, 0, W, H);
           c2.globalCompositeOperation = 'source-over';
         }
@@ -319,12 +366,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     return api;
   }
 
-  function onReveal() { revealed = true; cv.classList.add('done'); skip.hidden = true; party(); }
+  function onReveal() { revealed = true; cv.classList.add('done'); party(); }
   function build() {
     if (eng) eng.destroy();
     var r = phone.getBoundingClientRect(); cssW = r.width; cssH = r.height;
     eng = engine(cv, fx, { cssW: cssW, cssH: cssH, dpr: Math.min(window.devicePixelRatio || 1, 2), paint: paper,
-      reduce: function () { return reduce.matches; }, onReveal: onReveal });
+      reduce: function () { return reduce.matches; }, onReveal: onReveal, tilt: function () { return tiltT; } });
   }
   function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
   cv.addEventListener('pointerdown', function (e) {
@@ -333,13 +380,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     var q = pos(e); eng.down(q[0], q[1]);
   });
   cv.addEventListener('pointermove', function (e) { if (revealed || !eng) return; e.preventDefault(); var q = pos(e); eng.move(q[0], q[1]); });
-  function stop() { if (eng) eng.up(); }
+  /* tilt: phone motion where allowed, mouse position otherwise */
+  var tiltT = [0, 0], hasOri = false, asked = false;
+  function cl(v) { return Math.max(-1, Math.min(1, v)); }
+  function onOri(e) { if (e.gamma == null || reduce.matches) return; hasOri = true; tiltT = [cl(e.gamma / 30), cl((e.beta - 50) / 30)]; }
+  function askMotion() {
+    if (asked) return; asked = true;
+    var D = window.DeviceOrientationEvent; if (!D) return;
+    if (typeof D.requestPermission === 'function') {
+      try { D.requestPermission().then(function (r) { if (r === 'granted') window.addEventListener('deviceorientation', onOri); }, function () {}); } catch (err) {}
+    } else window.addEventListener('deviceorientation', onOri);
+  }
+  if (!(window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function')) askMotion();
+  phone.addEventListener('pointermove', function (e) {
+    if (hasOri || e.pointerType !== 'mouse' || reduce.matches) return;
+    var r = phone.getBoundingClientRect(); tiltT = [cl(((e.clientX - r.left) / r.width - 0.5) * 2), cl(((e.clientY - r.top) / r.height - 0.5) * 2)];
+  });
+  function stop() { if (eng) eng.up(); askMotion(); }
   cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
-  skip.addEventListener('click', function () { if (eng) eng.reveal(); });
   document.getElementById('again').addEventListener('click', party);
   document.getElementById('reset').addEventListener('click', function () {
     cancelAnimationFrame(raf); raf = 0; bits = []; draw();
-    revealed = false; cv.classList.remove('done'); skip.hidden = false;
+    revealed = false; cv.classList.remove('done');
     if (eng) eng.reset();
   });
 
@@ -355,14 +417,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     for (var i = 0; i < 190; i++) bits.push({
       x: Math.random() * cssW, y: still ? Math.random() * cssH : -20 - Math.random() * cssH * 0.9,
       w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, vx: -1.2 + Math.random() * 2.4, vy: 2.2 + Math.random() * 3.4,
-      r: Math.random() * 6.3, vr: -0.2 + Math.random() * 0.4, c: colors[i % colors.length], round: i % 5 === 0 });
+      r: Math.random() * 6.3, vr: -0.2 + Math.random() * 0.4, c: colors[i % colors.length], k: i % 6 });
+  }
+  function shape(c, b) {
+    var s = b.w * 0.9, i, a, r;
+    if (b.k === 2) { c.beginPath(); c.arc(0, 0, b.w / 2, 0, 7); c.fill(); }
+    else if (b.k === 3) { c.beginPath(); for (i = 0; i < 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; r = i % 2 ? s * 0.45 : s * 1.05; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); }
+    else if (b.k === 4) { c.beginPath(); for (i = 0; i < 8; i++) { a = -Math.PI / 2 + i * Math.PI / 4; r = i % 2 ? s * 0.3 : s * 1.2; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); }
+    else if (b.k === 5) { c.beginPath(); c.moveTo(0, s * 0.9); c.bezierCurveTo(-s * 1.4, -s * 0.1, -s * 0.6, -s * 1.1, 0, -s * 0.35); c.bezierCurveTo(s * 0.6, -s * 1.1, s * 1.4, -s * 0.1, 0, s * 0.9); c.fill(); }
+    else c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 1.7)) + 1);
   }
   function draw() {
     c2.clearRect(0, 0, cssW, cssH);
     for (var i = 0; i < bits.length; i++) {
       var b = bits[i]; c2.save(); c2.translate(b.x, b.y); c2.rotate(b.r); c2.fillStyle = b.c;
-      if (b.round) { c2.beginPath(); c2.arc(0, 0, b.w / 2, 0, 7); c2.fill(); }
-      else c2.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 1.7)) + 1);
+      shape(c2, b);
       c2.restore();
     }
   }
